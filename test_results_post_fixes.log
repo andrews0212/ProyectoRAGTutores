@@ -1,0 +1,436 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.2, pytest-9.0.3, pluggy-1.6.0 -- /home/andrews/PracticaRAG/venv/bin/python
+cachedir: .pytest_cache
+django: version: 6.0.4, settings: tutores_api.settings (from ini)
+rootdir: /home/andrews/PracticaRAG
+configfile: pytest.ini
+plugins: anyio-4.13.0, django-4.12.0, asyncio-1.3.0, langsmith-0.7.32, Faker-40.15.0, cov-7.1.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 110 items
+
+tutores/tests/test_models.py::TestAssistantModel::test_create_assistant_minimal PASSED [  0%]
+tutores/tests/test_models.py::TestAssistantModel::test_assistant_name_unique PASSED [  1%]
+tutores/tests/test_models.py::TestAssistantModel::test_qdrant_collection_name_auto_generated PASSED [  2%]
+tutores/tests/test_models.py::TestAssistantModel::test_assistant_timestamps PASSED [  3%]
+tutores/tests/test_models.py::TestAssistantModel::test_assistant_is_active_default PASSED [  4%]
+tutores/tests/test_models.py::TestAssistantModel::test_assistant_update_changes_updated_at PASSED [  5%]
+tutores/tests/test_models.py::TestAssistantModel::test_assistant_str_representation PASSED [  6%]
+tutores/tests/test_models.py::TestDocumentModel::test_create_document_minimal PASSED [  7%]
+tutores/tests/test_models.py::TestDocumentModel::test_document_status_choices PASSED [  8%]
+tutores/tests/test_models.py::TestDocumentModel::test_document_invalid_status_fails PASSED [  9%]
+tutores/tests/test_models.py::TestDocumentModel::test_document_num_chunks_default PASSED [ 10%]
+tutores/tests/test_models.py::TestDocumentModel::test_document_deletion_cascade PASSED [ 10%]
+tutores/tests/test_models.py::TestDocumentModel::test_document_str_representation PASSED [ 11%]
+tutores/tests/test_models.py::TestDocumentChunkModel::test_create_chunk_minimal PASSED [ 12%]
+tutores/tests/test_models.py::TestDocumentChunkModel::test_chunk_qdrant_point_id_unique PASSED [ 13%]
+tutores/tests/test_models.py::TestDocumentChunkModel::test_chunk_page_number_optional PASSED [ 14%]
+tutores/tests/test_models.py::TestDocumentChunkModel::test_chunk_metadata_json_field PASSED [ 15%]
+tutores/tests/test_models.py::TestDocumentChunkModel::test_chunk_deletion_cascade PASSED [ 16%]
+tutores/tests/test_models.py::TestConversationModel::test_create_conversation_minimal PASSED [ 17%]
+tutores/tests/test_models.py::TestConversationModel::test_conversation_title_auto_generated_if_empty PASSED [ 18%]
+tutores/tests/test_models.py::TestConversationModel::test_multiple_conversations_same_user PASSED [ 19%]
+tutores/tests/test_models.py::TestConversationModel::test_conversation_deletion_cascade PASSED [ 20%]
+tutores/tests/test_models.py::TestMessageModel::test_create_message_minimal PASSED [ 20%]
+tutores/tests/test_models.py::TestMessageModel::test_message_retrieved_context_json PASSED [ 21%]
+tutores/tests/test_models.py::TestMessageModel::test_message_citations_json PASSED [ 22%]
+tutores/tests/test_models.py::TestMessageModel::test_message_tokens_used_tracking PASSED [ 23%]
+tutores/tests/test_models.py::TestMessageModel::test_message_response_time_tracking PASSED [ 24%]
+tutores/tests/test_models.py::TestMessageModel::test_message_deletion_cascade PASSED [ 25%]
+tutores/tests/test_models.py::TestModelRelationships::test_full_cascade_delete PASSED [ 26%]
+tutores/tests/test_models.py::TestModelRelationships::test_model_indexes PASSED [ 27%]
+tutores/tests/test_serializers.py::TestAssistantSerializer::test_serialize_assistant FAILED [ 28%]
+tutores/tests/test_serializers.py::TestAssistantSerializer::test_deserialize_valid_assistant PASSED [ 29%]
+tutores/tests/test_serializers.py::TestAssistantSerializer::test_assistant_name_required PASSED [ 30%]
+tutores/tests/test_serializers.py::TestAssistantSerializer::test_assistant_instructions_required PASSED [ 30%]
+tutores/tests/test_serializers.py::TestAssistantSerializer::test_assistant_detail_serializer PASSED [ 31%]
+tutores/tests/test_serializers.py::TestAssistantSerializer::test_assistant_name_unique_validation PASSED [ 32%]
+tutores/tests/test_serializers.py::TestDocumentSerializer::test_serialize_document FAILED [ 33%]
+tutores/tests/test_serializers.py::TestDocumentSerializer::test_deserialize_valid_document FAILED [ 34%]
+tutores/tests/test_serializers.py::TestDocumentSerializer::test_document_title_required PASSED [ 35%]
+tutores/tests/test_serializers.py::TestDocumentUploadSerializer::test_upload_valid_pdf FAILED [ 36%]
+tutores/tests/test_serializers.py::TestDocumentUploadSerializer::test_upload_valid_txt FAILED [ 37%]
+tutores/tests/test_serializers.py::TestDocumentUploadSerializer::test_upload_valid_docx FAILED [ 38%]
+tutores/tests/test_serializers.py::TestDocumentUploadSerializer::test_upload_invalid_extension_fails FAILED [ 39%]
+tutores/tests/test_serializers.py::TestDocumentUploadSerializer::test_upload_missing_file_fails PASSED [ 40%]
+tutores/tests/test_serializers.py::TestDocumentUploadSerializer::test_upload_oversized_file_fails FAILED [ 40%]
+tutores/tests/test_serializers.py::TestDocumentChunkSerializer::test_serialize_chunk FAILED [ 41%]
+tutores/tests/test_serializers.py::TestConversationSerializer::test_serialize_conversation FAILED [ 42%]
+tutores/tests/test_serializers.py::TestConversationSerializer::test_detail_serializer_includes_messages PASSED [ 43%]
+tutores/tests/test_serializers.py::TestMessageSerializer::test_serialize_message FAILED [ 44%]
+tutores/tests/test_serializers.py::TestMessageSerializer::test_message_tokens_displayed PASSED [ 45%]
+tutores/tests/test_serializers.py::TestMessageSerializer::test_message_response_time_displayed PASSED [ 46%]
+tutores/tests/test_serializers.py::TestCreateMessageSerializer::test_create_message_valid PASSED [ 47%]
+tutores/tests/test_serializers.py::TestCreateMessageSerializer::test_create_message_empty_fails PASSED [ 48%]
+tutores/tests/test_serializers.py::TestCreateMessageSerializer::test_create_message_too_long_fails PASSED [ 49%]
+tutores/tests/test_serializers.py::TestCreateMessageSerializer::test_create_message_required PASSED [ 50%]
+tutores/tests/test_serializers.py::TestSerializerEdgeCases::test_serialize_with_none_values FAILED [ 50%]
+tutores/tests/test_serializers.py::TestSerializerEdgeCases::test_serialize_large_json_fields PASSED [ 51%]
+tutores/tests/test_services.py::TestRAGChatService::test_retrieve_context_success FAILED [ 52%]
+tutores/tests/test_services.py::TestRAGChatService::test_retrieve_context_empty_query_fails PASSED [ 53%]
+tutores/tests/test_services.py::TestRAGChatService::test_chat_full_pipeline FAILED [ 54%]
+tutores/tests/test_services.py::TestRAGChatService::test_generate_citations_matching_text FAILED [ 55%]
+tutores/tests/test_services.py::TestRAGChatService::test_generate_citations_no_matching_text FAILED [ 56%]
+tutores/tests/test_viewsets.py::TestAssistantViewSet::test_list_assistants PASSED [ 57%]
+tutores/tests/test_viewsets.py::TestAssistantViewSet::test_create_assistant_success PASSED [ 58%]
+tutores/tests/test_viewsets.py::TestAssistantViewSet::test_create_assistant_missing_name_fails PASSED [ 59%]
+tutores/tests/test_viewsets.py::TestAssistantViewSet::test_create_assistant_duplicate_name_fails PASSED [ 60%]
+tutores/tests/test_viewsets.py::TestAssistantViewSet::test_retrieve_assistant_detail FAILED [ 60%]
+tutores/tests/test_viewsets.py::TestAssistantViewSet::test_retrieve_nonexistent_assistant_fails PASSED [ 61%]
+tutores/tests/test_viewsets.py::TestAssistantViewSet::test_update_assistant PASSED [ 62%]
+tutores/tests/test_viewsets.py::TestAssistantViewSet::test_delete_assistant PASSED [ 63%]
+tutores/tests/test_viewsets.py::TestAssistantViewSet::test_delete_assistant_cascades_documents PASSED [ 64%]
+tutores/tests/test_viewsets.py::TestAssistantViewSet::test_delete_assistant_cascades_conversations PASSED [ 65%]
+tutores/tests/test_viewsets.py::TestDocumentViewSet::test_list_documents_of_assistant PASSED [ 66%]
+tutores/tests/test_viewsets.py::TestDocumentViewSet::test_list_documents_empty_assistant PASSED [ 67%]
+tutores/tests/test_viewsets.py::TestDocumentViewSet::test_retrieve_document_detail FAILED [ 68%]
+tutores/tests/test_viewsets.py::TestDocumentViewSet::test_retrieve_wrong_assistant_document_fails PASSED [ 69%]
+tutores/tests/test_viewsets.py::TestDocumentViewSet::test_delete_document PASSED [ 70%]
+tutores/tests/test_viewsets.py::TestDocumentViewSet::test_delete_document_cascades_chunks PASSED [ 70%]
+tutores/tests/test_viewsets.py::TestConversationViewSet::test_list_conversations_filter_by_user PASSED [ 71%]
+tutores/tests/test_viewsets.py::TestConversationViewSet::test_create_conversation FAILED [ 72%]
+tutores/tests/test_viewsets.py::TestConversationViewSet::test_retrieve_conversation_with_messages FAILED [ 73%]
+tutores/tests/test_viewsets.py::TestConversationViewSet::test_delete_conversation FAILED [ 74%]
+tutores/tests/test_viewsets.py::TestConversationViewSet::test_delete_conversation_cascades_messages FAILED [ 75%]
+tutores/tests/test_viewsets.py::TestMessageViewSet::test_list_messages_of_conversation FAILED [ 76%]
+tutores/tests/test_viewsets.py::TestMessageViewSet::test_retrieve_message_detail FAILED [ 77%]
+tutores/tests/test_viewsets.py::TestMessageViewSet::test_create_message_minimal PASSED [ 78%]
+tutores/tests/test_viewsets.py::TestAPIErrorHandling::test_invalid_json_fails PASSED [ 79%]
+tutores/tests/test_viewsets.py::TestAPIErrorHandling::test_missing_required_field_fails PASSED [ 80%]
+tutores/tests/test_viewsets.py::TestAPIErrorHandling::test_invalid_uuid_fails PASSED [ 80%]
+tutores/tests/test_viewsets.py::TestAPIErrorHandling::test_method_not_allowed_fails PASSED [ 81%]
+tutores/tests/test_viewsets.py::TestPagination::test_list_pagination_default_page_size PASSED [ 82%]
+tutores/tests/test_viewsets.py::TestPagination::test_list_pagination_custom_page FAILED [ 83%]
+tutores/tests/test_services.py::TestQdrantManagerInit::test_init_default_url PASSED [ 84%]
+tutores/tests/test_services.py::TestQdrantManagerInit::test_init_custom_url PASSED [ 85%]
+tutores/tests/test_services.py::TestQdrantManagerCollectionOps::test_create_collection_success FAILED [ 86%]
+tutores/tests/test_services.py::TestQdrantManagerCollectionOps::test_delete_collection_success FAILED [ 87%]
+tutores/tests/test_services.py::TestQdrantManagerCollectionOps::test_delete_nonexistent_collection_fails FAILED [ 88%]
+tutores/tests/test_services.py::TestQdrantManagerVectorOps::test_insert_points_success PASSED [ 89%]
+tutores/tests/test_services.py::TestQdrantManagerVectorOps::test_insert_empty_points_list PASSED [ 90%]
+tutores/tests/test_services.py::TestQdrantManagerVectorOps::test_search_similar_success PASSED [ 90%]
+tutores/tests/test_services.py::TestQdrantManagerVectorOps::test_search_with_low_threshold PASSED [ 91%]
+tutores/tests/test_services.py::TestDocumentProcessor::test_extract_text_from_txt PASSED [ 92%]
+tutores/tests/test_services.py::TestDocumentProcessor::test_extract_text_from_invalid_file_fails PASSED [ 93%]
+tutores/tests/test_services.py::TestDocumentProcessor::test_chunk_text_basic PASSED [ 94%]
+tutores/tests/test_services.py::TestDocumentProcessor::test_chunk_text_empty_string PASSED [ 95%]
+tutores/tests/test_services.py::TestDocumentProcessor::test_chunk_text_very_long_document PASSED [ 96%]
+tutores/tests/test_services.py::TestDocumentProcessor::test_generate_embeddings_success PASSED [ 97%]
+tutores/tests/test_services.py::TestDocumentProcessor::test_generate_embeddings_api_error PASSED [ 98%]
+tutores/tests/test_services.py::TestDocumentProcessor::test_generate_embeddings_empty_list PASSED [ 99%]
+tutores/tests/test_services.py::TestQdrantIntegrationLive::test_create_and_search_collection SKIPPED [100%]
+
+=================================== FAILURES ===================================
+_______________ TestAssistantSerializer.test_serialize_assistant _______________
+tutores/tests/test_serializers.py:35: in test_serialize_assistant
+    assert serializer.data["id"] == assistant.id
+E   AssertionError: assert '2189f7eb-58c5-4206-99dd-0212d434793d' == UUID('2189f7eb-58c5-4206-99dd-0212d434793d')
+E    +  where UUID('2189f7eb-58c5-4206-99dd-0212d434793d') = <Assistant: Asistente Test character>.id
+________________ TestDocumentSerializer.test_serialize_document ________________
+tutores/tests/test_serializers.py:100: in test_serialize_document
+    assert serializer.data["id"] == document.id
+E   AssertionError: assert '16e71777-e5e1-4efd-80a4-510fe6a3a56f' == UUID('16e71777-e5e1-4efd-80a4-510fe6a3a56f')
+E    +  where UUID('16e71777-e5e1-4efd-80a4-510fe6a3a56f') = <Document: Test Document>.id
+____________ TestDocumentSerializer.test_deserialize_valid_document ____________
+tutores/tests/test_serializers.py:113: in test_deserialize_valid_document
+    assert serializer.is_valid(), serializer.errors
+E   AssertionError: {'file': [ErrorDetail(string='No se envió ningún archivo.', code='required')], 'file_type': [ErrorDetail(string='Este campo es requerido.', code='required')]}
+E   assert False
+E    +  where False = is_valid()
+E    +    where is_valid = DocumentSerializer(data={'title': 'New Document', 'status': DocumentStatus.PENDING}):\n    id = UUIDField(read_only=True)\n    assistant_id = PrimaryKeyRelatedField(read_only=True, source='assistant.id')\n    title = CharField(label='T\xedtulo', max_length=255)\n    file = FileField(label='Archivo', max_length=100, validators=[<django.core.validators.FileExtensionValidator object>])\n    file_type = ChoiceField(choices=[('pdf', 'PDF'), ('docx', 'Word'), ('pptx', 'PowerPoint'), ('txt', 'Texto'), ('md', 'Markdown')], label='Tipo de archivo')\n    status = ChoiceField(choices=[('pending', 'Pendiente'), ('processing', 'Procesando'), ('completed', 'Completado'), ('failed', 'Error')], label='Estado de procesamiento', read_only=True)\n    error_message = CharField(label='Mensaje de error', read_only=True, style={'base_template': 'textarea.html'})\n    num_chunks = IntegerField(label='N\xfamero de fragmentos', read_only=True)\n    chunks_count = SerializerMethodField()\n    created_at = DateTimeField(read_only=True)\n    updated_at = DateTimeField(read_only=True).is_valid
+______________ TestDocumentUploadSerializer.test_upload_valid_pdf ______________
+tutores/tests/test_serializers.py:139: in test_upload_valid_pdf
+    serializer = DocumentUploadSerializer(data=data, files={"file": pdf_file})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv/lib64/python3.14/site-packages/rest_framework/serializers.py:121: in __init__
+    super().__init__(**kwargs)
+E   TypeError: Field.__init__() got an unexpected keyword argument 'files'
+______________ TestDocumentUploadSerializer.test_upload_valid_txt ______________
+tutores/tests/test_serializers.py:151: in test_upload_valid_txt
+    serializer = DocumentUploadSerializer(data=data, files={"file": txt_file})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv/lib64/python3.14/site-packages/rest_framework/serializers.py:121: in __init__
+    super().__init__(**kwargs)
+E   TypeError: Field.__init__() got an unexpected keyword argument 'files'
+_____________ TestDocumentUploadSerializer.test_upload_valid_docx ______________
+tutores/tests/test_serializers.py:163: in test_upload_valid_docx
+    serializer = DocumentUploadSerializer(data=data, files={"file": docx_file})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv/lib64/python3.14/site-packages/rest_framework/serializers.py:121: in __init__
+    super().__init__(**kwargs)
+E   TypeError: Field.__init__() got an unexpected keyword argument 'files'
+_______ TestDocumentUploadSerializer.test_upload_invalid_extension_fails _______
+tutores/tests/test_serializers.py:175: in test_upload_invalid_extension_fails
+    serializer = DocumentUploadSerializer(data=data, files={"file": exe_file})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv/lib64/python3.14/site-packages/rest_framework/serializers.py:121: in __init__
+    super().__init__(**kwargs)
+E   TypeError: Field.__init__() got an unexpected keyword argument 'files'
+________ TestDocumentUploadSerializer.test_upload_oversized_file_fails _________
+tutores/tests/test_serializers.py:195: in test_upload_oversized_file_fails
+    serializer = DocumentUploadSerializer(data=data, files={"file": large_file})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv/lib64/python3.14/site-packages/rest_framework/serializers.py:121: in __init__
+    super().__init__(**kwargs)
+E   TypeError: Field.__init__() got an unexpected keyword argument 'files'
+_______________ TestDocumentChunkSerializer.test_serialize_chunk _______________
+tutores/tests/test_serializers.py:209: in test_serialize_chunk
+    assert serializer.data["id"] == document_chunk.id
+E   AssertionError: assert 'f982fc7d-817a-43d8-9098-087f5a49b515' == UUID('f982fc7d-817a-43d8-9098-087f5a49b515')
+E    +  where UUID('f982fc7d-817a-43d8-9098-087f5a49b515') = <DocumentChunk: Chunk 0 de Test Document>.id
+____________ TestConversationSerializer.test_serialize_conversation ____________
+tutores/tests/test_serializers.py:223: in test_serialize_conversation
+    assert serializer.data["id"] == conversation.id
+E   AssertionError: assert '78efd18a-41e5-4c9a-a093-855f2597c3bd' == UUID('78efd18a-41e5-4c9a-a093-855f2597c3bd')
+E    +  where UUID('78efd18a-41e5-4c9a-a093-855f2597c3bd') = <Conversation: Test Conversation (Asistente Test create)>.id
+_________________ TestMessageSerializer.test_serialize_message _________________
+tutores/tests/test_serializers.py:244: in test_serialize_message
+    assert serializer.data["id"] == message.id
+E   AssertionError: assert 'd13f790e-f055-4450-84a6-cea850d2928a' == UUID('d13f790e-f055-4450-84a6-cea850d2928a')
+E    +  where UUID('d13f790e-f055-4450-84a6-cea850d2928a') = <Message: Mensaje en Test Conversation (Asistente Test child): \xbfCu\xe1l es el tema principal?...>.id
+___________ TestSerializerEdgeCases.test_serialize_with_none_values ____________
+venv/lib64/python3.14/site-packages/django/db/backends/utils.py:105: in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv/lib64/python3.14/site-packages/django/db/backends/sqlite3/base.py:359: in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   sqlite3.IntegrityError: NOT NULL constraint failed: tutores_message.retrieved_context
+
+The above exception was the direct cause of the following exception:
+tutores/tests/test_serializers.py:311: in test_serialize_with_none_values
+    msg = Message.objects.create(
+venv/lib64/python3.14/site-packages/django/db/models/manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv/lib64/python3.14/site-packages/django/db/models/query.py:669: in create
+    obj.save(force_insert=True, using=self.db)
+venv/lib64/python3.14/site-packages/django/db/models/base.py:874: in save
+    self.save_base(
+venv/lib64/python3.14/site-packages/django/db/models/base.py:966: in save_base
+    updated = self._save_table(
+venv/lib64/python3.14/site-packages/django/db/models/base.py:1169: in _save_table
+    results = self._do_insert(
+venv/lib64/python3.14/site-packages/django/db/models/base.py:1220: in _do_insert
+    return manager._insert(
+venv/lib64/python3.14/site-packages/django/db/models/manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv/lib64/python3.14/site-packages/django/db/models/query.py:1918: in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv/lib64/python3.14/site-packages/django/db/models/sql/compiler.py:1925: in execute_sql
+    cursor.execute(sql, params)
+venv/lib64/python3.14/site-packages/django/db/backends/utils.py:79: in execute
+    return self._execute_with_wrappers(
+venv/lib64/python3.14/site-packages/django/db/backends/utils.py:92: in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv/lib64/python3.14/site-packages/django/db/backends/utils.py:100: in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv/lib64/python3.14/site-packages/django/db/utils.py:94: in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+venv/lib64/python3.14/site-packages/django/db/backends/utils.py:105: in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv/lib64/python3.14/site-packages/django/db/backends/sqlite3/base.py:359: in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   django.db.utils.IntegrityError: NOT NULL constraint failed: tutores_message.retrieved_context
+_______________ TestRAGChatService.test_retrieve_context_success _______________
+tutores/tests/test_services.py:281: in test_retrieve_context_success
+    results = service.retrieve_context("What is Python?")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: RAGChatService.retrieve_context() missing 1 required positional argument: 'query'
+__________________ TestRAGChatService.test_chat_full_pipeline __________________
+tutores/tests/test_services.py:328: in test_chat_full_pipeline
+    response, context, citations, response_time = service.chat(
+E   TypeError: RAGChatService.chat() missing 1 required positional argument: 'user_message'
+___________ TestRAGChatService.test_generate_citations_matching_text ___________
+tutores/tests/test_services.py:353: in test_generate_citations_matching_text
+    citations = service.generate_citations(response, retrieved_chunks)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tutores/chat_service.py:208: in generate_citations
+    "document": chunk["document_title"],
+                ^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'document_title'
+_________ TestRAGChatService.test_generate_citations_no_matching_text __________
+tutores/tests/test_services.py:375: in test_generate_citations_no_matching_text
+    citations = service.generate_citations(response, retrieved_chunks)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tutores/chat_service.py:208: in generate_citations
+    "document": chunk["document_title"],
+                ^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'document_title'
+----------------------------- Captured stderr call -----------------------------
+INFO 2026-04-20 09:46:34,171 _client 45143 139718012430016 HTTP Request: GET http://localhost:6333 "HTTP/1.1 200 OK"
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: GET http://localhost:6333 "HTTP/1.1 200 OK"
+_____________ TestAssistantViewSet.test_retrieve_assistant_detail ______________
+tutores/tests/test_viewsets.py:63: in test_retrieve_assistant_detail
+    assert response.data["id"] == assistant.id
+E   AssertionError: assert '7aefbea5-119c-481e-b522-906c2e18350c' == UUID('7aefbea5-119c-481e-b522-906c2e18350c')
+E    +  where UUID('7aefbea5-119c-481e-b522-906c2e18350c') = <Assistant: Asistente Test public>.id
+______________ TestDocumentViewSet.test_retrieve_document_detail _______________
+tutores/tests/test_viewsets.py:140: in test_retrieve_document_detail
+    assert response.data["id"] == document.id
+E   AssertionError: assert '39f30766-3a1b-4af1-bfd2-8287ba906fd3' == UUID('39f30766-3a1b-4af1-bfd2-8287ba906fd3')
+E    +  where UUID('39f30766-3a1b-4af1-bfd2-8287ba906fd3') = <Document: Test Document>.id
+_______________ TestConversationViewSet.test_create_conversation _______________
+tutores/tests/test_viewsets.py:209: in test_create_conversation
+    assert response.status_code == status.HTTP_201_CREATED
+E   assert 400 == 201
+E    +  where 400 = <Response status_code=400, "application/json">.status_code
+E    +  and   201 = status.HTTP_201_CREATED
+----------------------------- Captured stderr call -----------------------------
+WARNING 2026-04-20 09:46:35,128 log 45143 139719099710400 Bad Request: /api/conversations/
+_______ TestConversationViewSet.test_retrieve_conversation_with_messages _______
+tutores/tests/test_viewsets.py:216: in test_retrieve_conversation_with_messages
+    assert response.status_code == status.HTTP_200_OK
+E   assert 404 == 200
+E    +  where 404 = <Response status_code=404, "application/json">.status_code
+E    +  and   200 = status.HTTP_200_OK
+----------------------------- Captured stderr call -----------------------------
+WARNING 2026-04-20 09:46:35,158 log 45143 139719099710400 Not Found: /api/conversations/146cd224-1f03-4381-a120-94d746df40fc/
+_______________ TestConversationViewSet.test_delete_conversation _______________
+tutores/tests/test_viewsets.py:226: in test_delete_conversation
+    assert response.status_code == status.HTTP_204_NO_CONTENT
+E   assert 404 == 204
+E    +  where 404 = <Response status_code=404, "application/json">.status_code
+E    +  and   204 = status.HTTP_204_NO_CONTENT
+----------------------------- Captured stderr call -----------------------------
+WARNING 2026-04-20 09:46:35,191 log 45143 139719099710400 Not Found: /api/conversations/5cf8b5cf-7aac-4dd2-9c66-2b557f70793f/
+______ TestConversationViewSet.test_delete_conversation_cascades_messages ______
+tutores/tests/test_viewsets.py:234: in test_delete_conversation_cascades_messages
+    assert response.status_code == status.HTTP_204_NO_CONTENT
+E   assert 404 == 204
+E    +  where 404 = <Response status_code=404, "application/json">.status_code
+E    +  and   204 = status.HTTP_204_NO_CONTENT
+----------------------------- Captured stderr call -----------------------------
+WARNING 2026-04-20 09:46:35,223 log 45143 139719099710400 Not Found: /api/conversations/f3490091-01aa-41e7-a45a-3d5df415eefd/
+____________ TestMessageViewSet.test_list_messages_of_conversation _____________
+tutores/tests/test_viewsets.py:250: in test_list_messages_of_conversation
+    assert len(response.data["results"]) >= 1
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'results'
+_______________ TestMessageViewSet.test_retrieve_message_detail ________________
+tutores/tests/test_viewsets.py:259: in test_retrieve_message_detail
+    assert response.data["id"] == message.id
+E   AssertionError: assert '455766fe-1349-4894-a473-a8f21dc589b7' == UUID('455766fe-1349-4894-a473-a8f21dc589b7')
+E    +  where UUID('455766fe-1349-4894-a473-a8f21dc589b7') = <Message: Mensaje en Test Conversation (Asistente Test relate): \xbfCu\xe1l es el tema principal?...>.id
+_______________ TestPagination.test_list_pagination_custom_page ________________
+tutores/tests/test_viewsets.py:340: in test_list_pagination_custom_page
+    assert response.status_code == status.HTTP_200_OK
+E   assert 404 == 200
+E    +  where 404 = <Response status_code=404, "application/json">.status_code
+E    +  and   200 = status.HTTP_200_OK
+----------------------------- Captured stderr call -----------------------------
+WARNING 2026-04-20 09:46:39,545 log 45143 139719099710400 Not Found: /api/assistants/
+________ TestQdrantManagerCollectionOps.test_create_collection_success _________
+tutores/tests/test_services.py:53: in test_create_collection_success
+    mock_client.create_collection.assert_called_once()
+/usr/lib64/python3.14/unittest/mock.py:964: in assert_called_once
+    raise AssertionError(msg)
+E   AssertionError: Expected 'create_collection' to have been called once. Called 0 times.
+----------------------------- Captured stderr call -----------------------------
+INFO 2026-04-20 09:46:39,574 qdrant_service 45143 139719099710400 Colección 'test_collection' ya existe
+________ TestQdrantManagerCollectionOps.test_delete_collection_success _________
+tutores/tests/test_services.py:64: in test_delete_collection_success
+    qm.client.delete_collection.assert_called_once_with(
+/usr/lib64/python3.14/unittest/mock.py:997: in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.14/unittest/mock.py:985: in assert_called_with
+    raise AssertionError(_error_message()) from cause
+E   AssertionError: expected call not found.
+E   Expected: delete_collection(collection_name='test_collection')
+E     Actual: delete_collection('test_collection')
+----------------------------- Captured stderr call -----------------------------
+INFO 2026-04-20 09:46:39,665 qdrant_service 45143 139719099710400 Colección 'test_collection' eliminada
+___ TestQdrantManagerCollectionOps.test_delete_nonexistent_collection_fails ____
+tutores/tests/test_services.py:75: in test_delete_nonexistent_collection_fails
+    with pytest.raises(Exception):
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'Exception'>
+----------------------------- Captured stderr call -----------------------------
+ERROR 2026-04-20 09:46:39,785 qdrant_service 45143 139719099710400 Error eliminando colección: Collection not found
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.2-final-0 ________________
+
+Name                                 Stmts   Miss  Cover   Missing
+------------------------------------------------------------------
+tutores/__init__.py                      0      0   100%
+tutores/admin.py                        70     16    77%   42-44, 52, 56, 95-101, 169, 173, 220-223, 227-229
+tutores/apps.py                          5      0   100%
+tutores/chat_service.py                 69     21    70%   77-104, 159-161, 165-170, 277-280
+tutores/migrations/0001_initial.py       8      0   100%
+tutores/migrations/__init__.py           0      0   100%
+tutores/models.py                       88      0   100%
+tutores/qdrant_service.py              150     75    50%   79-81, 115-117, 155-157, 170-171, 211-222, 226-232, 238, 245, 249-265, 278-291, 342-385
+tutores/serializers.py                  69      9    87%   205, 217-231
+tutores/tests.py                         1      1     0%   1
+tutores/tests/__init__.py                0      0   100%
+tutores/tests/conftest.py               68     23    66%   52, 137-139, 145-148, 154-157, 167, 185-196
+tutores/tests/test_models.py           156      0   100%
+tutores/tests/test_serializers.py      159     23    86%   36-38, 101-103, 140, 152, 164, 176, 196, 210-212, 224-225, 245-248, 319-321
+tutores/tests/test_services.py         210     15    93%   283, 333-334, 356, 391-412
+tutores/tests/test_viewsets.py         158      6    96%   64, 210, 218-219, 227, 235
+tutores/urls.py                          6      0   100%
+tutores/views.py                       166     55    67%   80-81, 105-106, 137, 143-168, 179-248, 271-272, 304, 322-330, 414-422
+------------------------------------------------------------------
+TOTAL                                 1383    244    82%
+Coverage HTML written to dir htmlcov
+Coverage JSON written to file htmlcov/coverage.json
+=========================== short test summary info ============================
+FAILED tutores/tests/test_serializers.py::TestAssistantSerializer::test_serialize_assistant - AssertionError: assert '2189f7eb-58c5-4206-99dd-0212d434793d' == UUID('2189f7eb-58c5-4206-99dd-0212d434793d')
+ +  where UUID('2189f7eb-58c5-4206-99dd-0212d434793d') = <Assistant: Asistente Test character>.id
+FAILED tutores/tests/test_serializers.py::TestDocumentSerializer::test_serialize_document - AssertionError: assert '16e71777-e5e1-4efd-80a4-510fe6a3a56f' == UUID('16e71777-e5e1-4efd-80a4-510fe6a3a56f')
+ +  where UUID('16e71777-e5e1-4efd-80a4-510fe6a3a56f') = <Document: Test Document>.id
+FAILED tutores/tests/test_serializers.py::TestDocumentSerializer::test_deserialize_valid_document - AssertionError: {'file': [ErrorDetail(string='No se envió ningún archivo.', code='required')], 'file_type': [ErrorDetail(string='Este campo es requerido.', code='required')]}
+assert False
+ +  where False = is_valid()
+ +    where is_valid = DocumentSerializer(data={'title': 'New Document', 'status': DocumentStatus.PENDING}):\n    id = UUIDField(read_only=True)\n    assistant_id = PrimaryKeyRelatedField(read_only=True, source='assistant.id')\n    title = CharField(label='T\xedtulo', max_length=255)\n    file = FileField(label='Archivo', max_length=100, validators=[<django.core.validators.FileExtensionValidator object>])\n    file_type = ChoiceField(choices=[('pdf', 'PDF'), ('docx', 'Word'), ('pptx', 'PowerPoint'), ('txt', 'Texto'), ('md', 'Markdown')], label='Tipo de archivo')\n    status = ChoiceField(choices=[('pending', 'Pendiente'), ('processing', 'Procesando'), ('completed', 'Completado'), ('failed', 'Error')], label='Estado de procesamiento', read_only=True)\n    error_message = CharField(label='Mensaje de error', read_only=True, style={'base_template': 'textarea.html'})\n    num_chunks = IntegerField(label='N\xfamero de fragmentos', read_only=True)\n    chunks_count = SerializerMethodField()\n    created_at = DateTimeField(read_only=True)\n    updated_at = DateTimeField(read_only=True).is_valid
+FAILED tutores/tests/test_serializers.py::TestDocumentUploadSerializer::test_upload_valid_pdf - TypeError: Field.__init__() got an unexpected keyword argument 'files'
+FAILED tutores/tests/test_serializers.py::TestDocumentUploadSerializer::test_upload_valid_txt - TypeError: Field.__init__() got an unexpected keyword argument 'files'
+FAILED tutores/tests/test_serializers.py::TestDocumentUploadSerializer::test_upload_valid_docx - TypeError: Field.__init__() got an unexpected keyword argument 'files'
+FAILED tutores/tests/test_serializers.py::TestDocumentUploadSerializer::test_upload_invalid_extension_fails - TypeError: Field.__init__() got an unexpected keyword argument 'files'
+FAILED tutores/tests/test_serializers.py::TestDocumentUploadSerializer::test_upload_oversized_file_fails - TypeError: Field.__init__() got an unexpected keyword argument 'files'
+FAILED tutores/tests/test_serializers.py::TestDocumentChunkSerializer::test_serialize_chunk - AssertionError: assert 'f982fc7d-817a-43d8-9098-087f5a49b515' == UUID('f982fc7d-817a-43d8-9098-087f5a49b515')
+ +  where UUID('f982fc7d-817a-43d8-9098-087f5a49b515') = <DocumentChunk: Chunk 0 de Test Document>.id
+FAILED tutores/tests/test_serializers.py::TestConversationSerializer::test_serialize_conversation - AssertionError: assert '78efd18a-41e5-4c9a-a093-855f2597c3bd' == UUID('78efd18a-41e5-4c9a-a093-855f2597c3bd')
+ +  where UUID('78efd18a-41e5-4c9a-a093-855f2597c3bd') = <Conversation: Test Conversation (Asistente Test create)>.id
+FAILED tutores/tests/test_serializers.py::TestMessageSerializer::test_serialize_message - AssertionError: assert 'd13f790e-f055-4450-84a6-cea850d2928a' == UUID('d13f790e-f055-4450-84a6-cea850d2928a')
+ +  where UUID('d13f790e-f055-4450-84a6-cea850d2928a') = <Message: Mensaje en Test Conversation (Asistente Test child): \xbfCu\xe1l es el tema principal?...>.id
+FAILED tutores/tests/test_serializers.py::TestSerializerEdgeCases::test_serialize_with_none_values - django.db.utils.IntegrityError: NOT NULL constraint failed: tutores_message.retrieved_context
+FAILED tutores/tests/test_services.py::TestRAGChatService::test_retrieve_context_success - TypeError: RAGChatService.retrieve_context() missing 1 required positional argument: 'query'
+FAILED tutores/tests/test_services.py::TestRAGChatService::test_chat_full_pipeline - TypeError: RAGChatService.chat() missing 1 required positional argument: 'user_message'
+FAILED tutores/tests/test_services.py::TestRAGChatService::test_generate_citations_matching_text - KeyError: 'document_title'
+FAILED tutores/tests/test_services.py::TestRAGChatService::test_generate_citations_no_matching_text - KeyError: 'document_title'
+FAILED tutores/tests/test_viewsets.py::TestAssistantViewSet::test_retrieve_assistant_detail - AssertionError: assert '7aefbea5-119c-481e-b522-906c2e18350c' == UUID('7aefbea5-119c-481e-b522-906c2e18350c')
+ +  where UUID('7aefbea5-119c-481e-b522-906c2e18350c') = <Assistant: Asistente Test public>.id
+FAILED tutores/tests/test_viewsets.py::TestDocumentViewSet::test_retrieve_document_detail - AssertionError: assert '39f30766-3a1b-4af1-bfd2-8287ba906fd3' == UUID('39f30766-3a1b-4af1-bfd2-8287ba906fd3')
+ +  where UUID('39f30766-3a1b-4af1-bfd2-8287ba906fd3') = <Document: Test Document>.id
+FAILED tutores/tests/test_viewsets.py::TestConversationViewSet::test_create_conversation - assert 400 == 201
+ +  where 400 = <Response status_code=400, "application/json">.status_code
+ +  and   201 = status.HTTP_201_CREATED
+FAILED tutores/tests/test_viewsets.py::TestConversationViewSet::test_retrieve_conversation_with_messages - assert 404 == 200
+ +  where 404 = <Response status_code=404, "application/json">.status_code
+ +  and   200 = status.HTTP_200_OK
+FAILED tutores/tests/test_viewsets.py::TestConversationViewSet::test_delete_conversation - assert 404 == 204
+ +  where 404 = <Response status_code=404, "application/json">.status_code
+ +  and   204 = status.HTTP_204_NO_CONTENT
+FAILED tutores/tests/test_viewsets.py::TestConversationViewSet::test_delete_conversation_cascades_messages - assert 404 == 204
+ +  where 404 = <Response status_code=404, "application/json">.status_code
+ +  and   204 = status.HTTP_204_NO_CONTENT
+FAILED tutores/tests/test_viewsets.py::TestMessageViewSet::test_list_messages_of_conversation - KeyError: 'results'
+FAILED tutores/tests/test_viewsets.py::TestMessageViewSet::test_retrieve_message_detail - AssertionError: assert '455766fe-1349-4894-a473-a8f21dc589b7' == UUID('455766fe-1349-4894-a473-a8f21dc589b7')
+ +  where UUID('455766fe-1349-4894-a473-a8f21dc589b7') = <Message: Mensaje en Test Conversation (Asistente Test relate): \xbfCu\xe1l es el tema principal?...>.id
+FAILED tutores/tests/test_viewsets.py::TestPagination::test_list_pagination_custom_page - assert 404 == 200
+ +  where 404 = <Response status_code=404, "application/json">.status_code
+ +  and   200 = status.HTTP_200_OK
+FAILED tutores/tests/test_services.py::TestQdrantManagerCollectionOps::test_create_collection_success - AssertionError: Expected 'create_collection' to have been called once. Called 0 times.
+FAILED tutores/tests/test_services.py::TestQdrantManagerCollectionOps::test_delete_collection_success - AssertionError: expected call not found.
+Expected: delete_collection(collection_name='test_collection')
+  Actual: delete_collection('test_collection')
+FAILED tutores/tests/test_services.py::TestQdrantManagerCollectionOps::test_delete_nonexistent_collection_fails - Failed: DID NOT RAISE <class 'Exception'>
+============= 28 failed, 81 passed, 1 skipped, 2 warnings in 9.95s =============

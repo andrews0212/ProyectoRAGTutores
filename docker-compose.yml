@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  # Base de datos vectorial - Qdrant
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant_vector_db
+    ports:
+      - "6333:6333" # API REST (interfaz HTTP)
+      - "6334:6334" # gRPC (protocolo binario más rápido)
+    volumes:
+      - ./qdrant_data:/qdrant/storage  # Persistencia de datos
+    environment:
+      - QDRANT_API_KEY=  # Dejar vacío para desarrollo
+    restart: unless-stopped
+    networks:
+      - tutores_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Base de datos PostgreSQL (opcional, recomendado para producción)
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: postgres_tutores_db
+  #   environment:
+  #     POSTGRES_DB: tutores_db
+  #     POSTGRES_USER: tutores_user
+  #     POSTGRES_PASSWORD: tutores_password
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   restart: unless-stopped
+  #   networks:
+  #     - tutores_network
+
+  # Redis (opcional, para caché y sesiones)
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: redis_tutores_cache
+  #   ports:
+  #     - "6379:6379"
+  #   restart: unless-stopped
+  #   networks:
+  #     - tutores_network
+
+networks:
+  tutores_network:
+    driver: bridge
+
+# volumes:
+#   postgres_data:
